@@ -1,0 +1,100 @@
+[
+  {
+    "capability": "code",
+    "source": "src",
+    "outcome": "migrate",
+    "status": "verified",
+    "next_action": ""
+  },
+  {
+    "capability": "schema",
+    "source": "drizzle migrations",
+    "outcome": "migrate",
+    "status": "verified",
+    "next_action": ""
+  },
+  {
+    "capability": "records",
+    "source": "external calendar database",
+    "outcome": "migrate",
+    "status": "partial",
+    "next_action": "Eight bundled service lists imported; provide any additional calendar CSV or JSON export."
+  },
+  {
+    "capability": "auth identities",
+    "source": "external auth",
+    "outcome": "migrate",
+    "status": "pending",
+    "next_action": "Provide existing users with email, original IDs, and admin access list; first-login verification and password setup remain pending import."
+  },
+  {
+    "capability": "authorization",
+    "source": "verified-email admin access",
+    "outcome": "migrate",
+    "status": "verified",
+    "next_action": ""
+  },
+  {
+    "capability": "uploaded file bytes",
+    "source": "bundled logos",
+    "outcome": "preserve",
+    "status": "verified",
+    "next_action": ""
+  },
+  {
+    "capability": "external providers",
+    "source": "none detected",
+    "outcome": "not_applicable",
+    "status": "verified",
+    "next_action": ""
+  },
+  {
+    "capability": "public endpoints",
+    "source": "server functions only",
+    "outcome": "preserve",
+    "status": "verified",
+    "next_action": ""
+  },
+  {
+    "capability": "callbacks",
+    "source": "password recovery route",
+    "outcome": "migrate",
+    "status": "partial",
+    "next_action": "Password setup route retained and invalid-link checked; live recovery email and imported-user first login await user exports."
+  },
+  {
+    "capability": "webhooks",
+    "source": "none detected",
+    "outcome": "not_applicable",
+    "status": "verified",
+    "next_action": ""
+  },
+  {
+    "capability": "schedules",
+    "source": "none detected",
+    "outcome": "not_applicable",
+    "status": "verified",
+    "next_action": ""
+  },
+  {
+    "capability": "secrets",
+    "source": "old platform bindings",
+    "outcome": "replace",
+    "status": "verified",
+    "next_action": ""
+  },
+  {
+    "capability": "cutover",
+    "source": "original deployment",
+    "outcome": "pending",
+    "status": "pending",
+    "next_action": "Publish and update original site destination"
+  },
+  {
+    "capability": "verification",
+    "source": "routes and CRUD",
+    "outcome": "verify",
+    "status": "partial",
+    "next_action": "21 tests and signed-in calendar CRUD passed; imported-user identity matching, original records, and external YouTube playback remain unverified."
+  }
+]
