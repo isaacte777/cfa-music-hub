@@ -4,3 +4,8 @@
 - [x] Verify routes, tests, and calendar changes.
 - [ ] Import existing calendar records and users — awaiting exports.
 - [ ] Publish and verify the original-site cutover — awaiting owner action.
+
+# Repertorio
+- [x] Sincronizar canciones de listas guardadas con letras, enlaces y tonalidad, sin cambios de base de datos.
+- [x] Verificar repertorio y formulario en teléfonos.
+- [x] Informar estado de sincronización con el repositorio: Lovable guarda los cambios; la conexión externa se gestiona en Ajustes → Git.

@@ -12,7 +12,7 @@ import { ScheduleEditor } from '@/components/ScheduleEditor';
 import { SongLyricsButton } from '@/components/SongLyrics';
 import logo from '@/assets/cfa-logo.png.asset.json';
 import { MONTHS, DAYS, defaults, weekendDays, serviceSongs, dateKey, parseDate, longDate, songLink, type Service } from '@/lib/cfa-data';
-import { recordService } from '@/lib/library-data';
+import { recordService, recordSavedServices } from '@/lib/library-data';
 
 export const Route = createFileRoute('/')({
   head: () => ({ meta: [
@@ -39,6 +39,7 @@ function Index() {
   const [selected, setSelected] = useState<string | null>(null);
   const auth = useAdminAuth();
   const { data: rows } = useSuspenseQuery(servicesOptions(period.year));
+  useEffect(() => { if (auth.isAdmin) recordSavedServices(rows); }, [rows, auth.isAdmin]);
   const services: Record<string, Service> = Object.fromEntries(rows.map(row => [row.date, row.content]));
   const versions = Object.fromEntries(rows.map(row => [row.date, row.updatedAt]));
   const examples = Object.fromEntries(rows.map(row => [row.date, Boolean(row.isExample)]));
