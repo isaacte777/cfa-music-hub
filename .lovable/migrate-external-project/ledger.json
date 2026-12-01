@@ -3,43 +3,43 @@
     "capability": "code",
     "source": "src",
     "outcome": "migrate",
-    "status": "in_progress",
-    "next_action": "Import source routes and components"
+    "status": "verified",
+    "next_action": ""
   },
   {
     "capability": "schema",
     "source": "drizzle migrations",
     "outcome": "migrate",
-    "status": "in_progress",
-    "next_action": "Create calendar and admin access tables"
+    "status": "verified",
+    "next_action": ""
   },
   {
     "capability": "records",
     "source": "external calendar database",
     "outcome": "migrate",
-    "status": "pending",
-    "next_action": "Provide CSV or JSON calendar export"
+    "status": "partial",
+    "next_action": "Eight bundled service lists imported; provide any additional calendar CSV or JSON export."
   },
   {
     "capability": "auth identities",
     "source": "external auth",
     "outcome": "migrate",
     "status": "pending",
-    "next_action": "Provide user export with email and original IDs"
+    "next_action": "Provide existing users with email, original IDs, and admin access list; first-login verification and password setup remain pending import."
   },
   {
     "capability": "authorization",
     "source": "verified-email admin access",
     "outcome": "migrate",
-    "status": "in_progress",
-    "next_action": "Recreate server-controlled role checks"
+    "status": "verified",
+    "next_action": ""
   },
   {
     "capability": "uploaded file bytes",
     "source": "bundled logos",
     "outcome": "preserve",
-    "status": "in_progress",
-    "next_action": "Import bundled logos"
+    "status": "verified",
+    "next_action": ""
   },
   {
     "capability": "external providers",
@@ -52,15 +52,15 @@
     "capability": "public endpoints",
     "source": "server functions only",
     "outcome": "preserve",
-    "status": "in_progress",
-    "next_action": "Verify public calendar read"
+    "status": "verified",
+    "next_action": ""
   },
   {
     "capability": "callbacks",
     "source": "password recovery route",
     "outcome": "migrate",
-    "status": "in_progress",
-    "next_action": "Retain password setup route"
+    "status": "partial",
+    "next_action": "Password setup route retained and invalid-link checked; live recovery email and imported-user first login await user exports."
   },
   {
     "capability": "webhooks",
@@ -80,8 +80,8 @@
     "capability": "secrets",
     "source": "old platform bindings",
     "outcome": "replace",
-    "status": "in_progress",
-    "next_action": "Use generated Cloud configuration"
+    "status": "verified",
+    "next_action": ""
   },
   {
     "capability": "cutover",
@@ -94,7 +94,7 @@
     "capability": "verification",
     "source": "routes and CRUD",
     "outcome": "verify",
-    "status": "pending",
-    "next_action": "Run source tests and preview flows"
+    "status": "partial",
+    "next_action": "21 tests and signed-in calendar CRUD passed; imported-user identity matching, original records, and external YouTube playback remain unverified."
   }
 ]
