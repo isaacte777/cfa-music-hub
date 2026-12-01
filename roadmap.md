@@ -9,3 +9,8 @@
 - [x] Sincronizar canciones de listas guardadas con letras, enlaces y tonalidad, sin cambios de base de datos.
 - [x] Verificar repertorio y formulario en teléfonos.
 - [x] Informar estado de sincronización con el repositorio: Lovable guarda los cambios; la conexión externa se gestiona en Ajustes → Git.
+
+# Cabecera y marca
+- [ ] Hacer la cabecera cómoda y elegante en escritorio, tablets y teléfonos.
+- [ ] Cambiar los textos visibles de la marca a CFA ARTES.
+- [ ] Verificar diseño y pruebas, y publicar el cambio en CFA_MUSICAS.
