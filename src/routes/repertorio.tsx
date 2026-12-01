@@ -1,10 +1,15 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { useEffect, useMemo, useState } from 'react';
+import { useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
+import { servicesOptions } from '@/lib/services-query';
+import { Button } from '@/components/ui/button';
+import { songLink, type Service } from '@/lib/cfa-data';
 import { ArrowLeft, Library, LockKeyhole, Music2, Pencil, Plus, Search, Trash2, X } from 'lucide-react';
 import {
   addPerson,
   addRole,
   addSong,
+  recordSavedServices,
   removePerson,
   removeRole,
   removeSong,
@@ -28,6 +33,7 @@ export const Route = createFileRoute('/repertorio')({
       { name: 'twitter:card', content: 'summary_large_image' },
     ],
   }),
+  loader: ({ context }) => context.queryClient.ensureQueryData(servicesOptions(new Date().getFullYear())),
   component: Repertorio,
 });
 
@@ -37,6 +43,13 @@ type Editing = { mode: 'new' } | { mode: 'edit'; song: LibrarySong } | null;
 function Repertorio() {
   const { songs, people, roles } = useLibrary();
   const auth = useAdminAuth();
+  const queryClient = useQueryClient();
+  const { data: savedLists } = useSuspenseQuery(servicesOptions(new Date().getFullYear()));
+  useEffect(() => {
+    if (!auth.isAdmin) return;
+    const cachedLists = queryClient.getQueriesData<Array<{ content: Service; updatedAt: string }>>({ queryKey: ['services'] });
+    recordSavedServices(cachedLists.flatMap(([, rows]) => rows ?? []));
+  }, [savedLists, auth.isAdmin, queryClient]);
   const [tab, setTab] = useState<Tab>('songs');
   const [query, setQuery] = useState('');
   const [editing, setEditing] = useState<Editing>(null);
@@ -166,7 +179,7 @@ function SongsTab({
                   {song.source && <p>{song.source}</p>}
                 </div>
                 <div className="song-card-actions">
-                  {song.lyrics?.trim() && <SongLyricsButton song={song} />}
+                  {(song.lyrics.trim() || songLink(song)) && <SongLyricsButton song={song} />}
                   {isAdmin && (
                     <>
                       <button className="icon-btn" aria-label={`Editar ${song.name}`} title="Editar" onClick={() => onEditSong(song)}><Pencil className="icon" /></button>
@@ -178,7 +191,7 @@ function SongsTab({
               <div className="song-card-meta">
                 {song.lead && <span><strong>Voces:</strong> {song.lead}</span>}
                 {song.note && <span><strong>Tonalidad:</strong> {song.note}</span>}
-                {song.link && <span className="song-card-link">{song.link}</span>}
+                {songLink(song) && <a className="song-card-link" href={songLink(song) ?? undefined} target="_blank" rel="noopener noreferrer">{song.link}</a>}
               </div>
               {song.lyrics?.trim() && (
                 <pre className="song-card-lyrics">{song.lyrics.split('\n').slice(0, 4).join('\n')}{song.lyrics.split('\n').length > 4 ? '\n…' : ''}</pre>
@@ -206,7 +219,7 @@ function SongForm({ song, onCancel, onSave }: { song: LibrarySong | null; onCanc
   }
 
   return (
-    <form className="song-form" onSubmit={submit}>
+    <form key={song?.id ?? 'new'} className="song-form" onSubmit={submit}>
       <h3>{song ? 'Editar canción' : 'Nueva canción'}</h3>
       <div className="song-form-grid">
         <label>Nombre<textarea value={name} rows={1} required onChange={e => setName(e.target.value)} placeholder="Nombre de la canción" /></label>

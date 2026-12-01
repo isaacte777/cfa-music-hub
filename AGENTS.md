@@ -32,4 +32,4 @@ use the editor.
 ## Imported application
 - Keep the imported application in TanStack file routes and preserve the target runtime and pinned TanStack versions; this avoids replacing Lovable deployment infrastructure.
 - Keep Cloud bindings generated for this project, never copy source connection settings; the migrated calendar and roles must use this project’s database.
-- Preserve the source’s browser-local repertoire and initialize it after hydration; this retains per-browser editing without mismatching server rendering.
+- Keep repertoire edits browser-local, hydrate before writes, and merge already-loaded service lists by song and artist with version precedence and nonempty metadata; this recovers saved lyrics without database changes or losing complete entries to older lists.
