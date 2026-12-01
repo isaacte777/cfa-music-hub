@@ -14,16 +14,92 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      admin_access: {
+        Row: {
+          created_at: string
+          email: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          email: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+        }
+        Relationships: []
+      }
+      services: {
+        Row: {
+          content: NonNullable<Json>
+          service_date: string
+          updated_at: string
+          updated_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          content: NonNullable<Json>
+          service_date: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          content?: NonNullable<Json>
+          service_date?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      claim_admin_access: { Args: Record<PropertyKey, never>; Returns: boolean }
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
+      revoke_admin_access: {
+        Args: { target_email: string }
+        Returns: undefined
+      }
+      save_service: {
+        Args: {
+          _content: Json
+          _date: string
+          _expected_updated_at?: string
+          _original_date?: string
+        }
+        Returns: string
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +226,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin"],
+    },
   },
 } as const
