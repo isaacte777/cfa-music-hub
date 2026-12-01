@@ -67,6 +67,18 @@ export function transposeKeyLine(line: string, semitones: number, preferFlats: b
     (_, prefix: string, key: string) => `${prefix}${transposeChord(key, semitones, preferFlats)}`);
 }
 
+/** Copies the complete chord sheet in the selected key without changing the saved song. */
+export function transposeLyrics(lyrics: string, semitones: number, preferFlats: boolean): string {
+  return visibleText(lyrics).replace(/\r\n?/g, '\n').replace(/\t/g, '    ').split('\n').map(line => {
+    const keyLine = transposeKeyLine(line, semitones, preferFlats);
+    if (keyLine !== visibleText(line) || !chordTokens(line).length) return keyLine;
+    return line.replace(/\S+/g, token => {
+      const text = token.replace(/^[|:()[\]{}]+|[|:()[\]{}]+$/g, '');
+      return isChord(text) ? token.replace(text, transposeChord(text, semitones, preferFlats)) : token;
+    });
+  }).join('\n');
+}
+
 export function chordSegments(line: LyricsLine) {
   return line.chords.map((chord, i) => {
     const end = line.chords[i + 1]?.column;

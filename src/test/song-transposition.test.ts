@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { chordSegments, isChord, originalKey, parseLyrics, transposeChord, transposeKeyLine } from '@/lib/song-transposition';
+import { chordSegments, isChord, originalKey, parseLyrics, transposeChord, transposeKeyLine, transposeLyrics } from '@/lib/song-transposition';
 
 describe('Song transposition', () => {
   it('recognizes the invisible characters in the published Fue por amor lyrics without moving syllables', () => {
