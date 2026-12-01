@@ -1,0 +1,100 @@
+[
+  {
+    "capability": "code",
+    "source": "src",
+    "outcome": "migrate",
+    "status": "in_progress",
+    "next_action": "Import source routes and components"
+  },
+  {
+    "capability": "schema",
+    "source": "drizzle migrations",
+    "outcome": "migrate",
+    "status": "in_progress",
+    "next_action": "Create calendar and admin access tables"
+  },
+  {
+    "capability": "records",
+    "source": "external calendar database",
+    "outcome": "migrate",
+    "status": "pending",
+    "next_action": "Provide CSV or JSON calendar export"
+  },
+  {
+    "capability": "auth identities",
+    "source": "external auth",
+    "outcome": "migrate",
+    "status": "pending",
+    "next_action": "Provide user export with email and original IDs"
+  },
+  {
+    "capability": "authorization",
+    "source": "verified-email admin access",
+    "outcome": "migrate",
+    "status": "in_progress",
+    "next_action": "Recreate server-controlled role checks"
+  },
+  {
+    "capability": "uploaded file bytes",
+    "source": "bundled logos",
+    "outcome": "preserve",
+    "status": "in_progress",
+    "next_action": "Import bundled logos"
+  },
+  {
+    "capability": "external providers",
+    "source": "none detected",
+    "outcome": "not_applicable",
+    "status": "verified",
+    "next_action": ""
+  },
+  {
+    "capability": "public endpoints",
+    "source": "server functions only",
+    "outcome": "preserve",
+    "status": "in_progress",
+    "next_action": "Verify public calendar read"
+  },
+  {
+    "capability": "callbacks",
+    "source": "password recovery route",
+    "outcome": "migrate",
+    "status": "in_progress",
+    "next_action": "Retain password setup route"
+  },
+  {
+    "capability": "webhooks",
+    "source": "none detected",
+    "outcome": "not_applicable",
+    "status": "verified",
+    "next_action": ""
+  },
+  {
+    "capability": "schedules",
+    "source": "none detected",
+    "outcome": "not_applicable",
+    "status": "verified",
+    "next_action": ""
+  },
+  {
+    "capability": "secrets",
+    "source": "old platform bindings",
+    "outcome": "replace",
+    "status": "in_progress",
+    "next_action": "Use generated Cloud configuration"
+  },
+  {
+    "capability": "cutover",
+    "source": "original deployment",
+    "outcome": "pending",
+    "status": "pending",
+    "next_action": "Publish and update original site destination"
+  },
+  {
+    "capability": "verification",
+    "source": "routes and CRUD",
+    "outcome": "verify",
+    "status": "pending",
+    "next_action": "Run source tests and preview flows"
+  }
+]
