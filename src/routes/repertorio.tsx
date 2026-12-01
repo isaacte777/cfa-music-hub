@@ -70,7 +70,7 @@ function Repertorio() {
         <div className="repertorio-inner">
           <div className="brand">
             <div className="brand-logo"><img src={logo.url} alt="CFA Artes" className="logo-img" /></div>
-            <div className="brand-text"><h1>CFA Músicas</h1><p>Repertorio del ministerio</p></div>
+            <div className="brand-text"><h1>CFA ARTES</h1><p>Repertorio del ministerio</p></div>
           </div>
           <Link to="/" className="ghost-btn" aria-label="Volver al calendario"><ArrowLeft className="icon" />Calendario</Link>
         </div>

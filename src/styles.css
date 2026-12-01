@@ -423,6 +423,7 @@ code {
 
 .main-nav {
   display: flex;
+  align-items: center;
   gap: 4px;
   background: var(--source-tone-34);
   border: 1px solid var(--source-tone-28);
@@ -434,6 +435,8 @@ code {
   scrollbar-width: none;
 }
 .main-nav::-webkit-scrollbar { display: none; }
+.main-nav-tabs { display: flex; gap: 4px; min-width: 0; }
+.admin-label-short { display: none; }
 
 .nav-btn {
   border: 0;
@@ -1933,11 +1936,15 @@ code {
   .main-nav {
     justify-content: stretch;
     padding: 4px;
-    gap: 3px;
+    gap: 4px;
     border-radius: 10px;
+    overflow: visible;
   }
+  .main-nav-tabs { flex: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px; }
+  .main-nav > .rep-open { flex: 0 1 auto; }
   .nav-btn {
     flex: 1;
+    min-width: 0;
     justify-content: center;
     padding: 10px 6px;
     font-size: 12px;
@@ -1945,10 +1952,13 @@ code {
     border-radius: 7px;
     min-height: 42px;
   }
-  .nav-btn .icon { width: 15px; height: 15px; }
+  .nav-btn .icon { width: 15px; height: 15px; flex-shrink: 0; }
 
   .ghost-btn { display: none; }
-  .admin-btn { padding: 9px 13px; font-size: 12.5px; }
+  .admin-btn { padding: 9px 13px; font-size: 12.5px; flex-shrink: 0; }
+  .admin-label-full { display: none; }
+  .admin-label-short { display: inline; }
+  .brand-text p { display: block; white-space: normal; line-height: 1.35; }
 
   /* Barra de período compacta */
   .sub-bar-inner { padding: 10px 14px; gap: 10px; }
@@ -2118,7 +2128,7 @@ code {
 
 /* ── Teléfonos chicos (≤400px) ── */
 @media (max-width: 400px) {
-  .brand-text p { display: none; }
+  .brand-text p { display: block; font-size: 8.5px; }
   .brand-text h1 { font-size: 15.5px; }
   .admin-btn { padding: 9px 11px; font-size: 12px; gap: 6px; }
 
@@ -2163,6 +2173,8 @@ code {
   .admin-btn .icon { display: none; }
   .nav-btn { font-size: 10.5px; }
   .nav-btn .icon { width: 13px; height: 13px; }
+  .main-nav > .rep-open { flex: 0 0 38px; padding-inline: 0; }
+  .main-nav > .rep-open .nav-label { display: none; }
   .period-label { flex-direction: column; align-items: center; gap: 2px; min-width: 90px; }
   .app-main { padding: 12px 10px 26px; }
   .settings-card { padding: 18px 13px; }
@@ -2658,7 +2670,7 @@ button:disabled { opacity: .55; cursor: not-allowed; }
   .repertorio-inner .brand-text h1 { font-size: 17px; }
   .repertorio-inner .brand-text p { font-size: 11px; white-space: normal; }
   .repertorio-inner > .ghost-btn { display: inline-flex; padding: 8px; font-size: 12px; }
-  .header-actions .rep-open { display: inline-flex; }
+  .main-nav .rep-open { display: inline-flex; }
   .repertorio-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
   .rep-tab { min-width: 0; justify-content: center; padding: 9px 6px; gap: 4px; font-size: 12px; }
   .rep-count { padding-inline: 5px; }
