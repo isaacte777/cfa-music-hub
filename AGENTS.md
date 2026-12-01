@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Imported application
+- Keep the imported application in TanStack file routes and preserve the target runtime and pinned TanStack versions; this avoids replacing Lovable deployment infrastructure.
+- Keep Cloud bindings generated for this project, never copy source connection settings; the migrated calendar and roles must use this project’s database.
+- Preserve the source’s browser-local repertoire and initialize it after hydration; this retains per-browser editing without mismatching server rendering.

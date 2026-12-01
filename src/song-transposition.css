@@ -1,0 +1,15 @@
+/* Chord positions remain anchored to their lyric syllables at every key. */
+.transpose-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 26px; border-bottom: 1px solid var(--line); background: var(--canvas); flex-shrink: 0; }
+.transpose-step { width: 36px; height: 36px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--paper); color: var(--song-go); }
+.transpose-step:hover { background: var(--accent-soft); }
+.transpose-key { display: flex; align-items: baseline; justify-content: center; gap: 7px; min-width: 98px; color: var(--ink-2); }
+.transpose-key span, .transpose-key small { font-size: 12px; }
+.transpose-key strong { min-width: 3ch; text-align: center; font-size: 19px; color: var(--song-go); }
+.transpose-reset { margin-left: auto; gap: 6px; min-height: 36px; font-size: 12px; color: var(--ink-2); }
+.chord-sheet { overflow-x: auto; padding-bottom: 6px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 15px; line-height: 1.85; color: var(--ink-2); }
+.chord-line { display: flex; width: max-content; min-width: 100%; white-space: pre; margin-bottom: 6px; }
+.chord-segment { display: inline-flex; flex-direction: column; flex-shrink: 0; }
+.chord-symbol { color: var(--song-go); font-weight: 700; min-height: 1.85em; }
+.chord-prose { white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (max-width: 820px) { .transpose-toolbar { padding: 10px 14px; gap: 6px; } .chord-sheet { font-size: 14px; } .transpose-key { min-width: 86px; } }
+@media (max-width: 360px) { .transpose-reset { flex-basis: 100%; margin-left: 0; justify-content: flex-start; } }
