@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { chordSegments, isChord, originalKey, parseLyrics, transposeChord, transposeKeyLine } from '@/lib/song-transposition';
+import { chordSegments, isChord, originalKey, parseLyrics, transposeChord, transposeKeyLine, transposeLyrics } from '@/lib/song-transposition';
 
 describe('Song transposition', () => {
   it('recognizes the invisible characters in the published Fue por amor lyrics without moving syllables', () => {
@@ -41,5 +41,10 @@ describe('Song transposition', () => {
     expect(isChord('Amor')).toBe(false);
     expect(parseLyrics('Fue por amor\n[Coro]').every(l => l.chords.length === 0)).toBe(true);
     expect(parseLyrics('  Bbm   Db\n  Fue por amor')[0]?.chords[0]?.column).toBe(2);
+  });
+  it('copies the complete cifra in the selected key without altering prose', () => {
+    const lyrics = 'Tono: Db\n\n[Coro]\nBbm      Db/F\nFue por amor';
+    expect(transposeLyrics(lyrics, 2, true)).toBe('Tono: Eb\n\n[Coro]\nCm       Eb/G\nFue por amor');
+    expect(lyrics).toBe('Tono: Db\n\n[Coro]\nBbm      Db/F\nFue por amor');
   });
 });

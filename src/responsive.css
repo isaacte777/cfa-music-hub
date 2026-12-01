@@ -104,10 +104,6 @@
   .lyrics-head h2 { margin: 0; font-size: 18px; line-height: 1.2; }
   .lyrics-artist { margin: 0; font-size: 12.5px; }
   .lyrics-close { width: 34px; height: 34px; }
-  .transpose-toolbar { flex-wrap: nowrap; padding: 6px 12px; gap: 4px; }
-  .transpose-step { width: 32px; height: 32px; min-width: 32px; }
-  .transpose-key { min-width: 0; }
-  .transpose-reset { margin-left: auto; padding: 4px 8px; font-size: 12px; white-space: nowrap; }
   .lyrics-media { padding: 8px 12px; }
   .lyrics-player:not(.is-mini) .lyrics-video { width: auto; height: min(30dvh, 190px); aspect-ratio: 16 / 9; margin: 0 auto; max-width: 100%; }
   .lyrics-meta { flex-wrap: nowrap; overflow-x: auto; margin-top: 6px; gap: 6px; scrollbar-width: none; }

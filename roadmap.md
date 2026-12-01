@@ -14,3 +14,8 @@
 - [x] Hacer la cabecera cómoda y elegante en escritorio, tablets y teléfonos.
 - [x] Cambiar los textos visibles de la marca a CFA ARTES.
 - [x] Verificar diseño y pruebas, y publicar el cambio en CFA_MUSICAS.
+
+# Visor para músicos
+- [ ] Mejorar la lectura de cifras con tipografía ajustable, acordes opcionales y modo escenario.
+- [ ] Añadir desplazamiento automático con velocidad, copia transportada y atajos de teclado.
+- [ ] Verificar móvil y escritorio, ejecutar pruebas y publicar en CFA_MUSICAS.
