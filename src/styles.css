@@ -2519,12 +2519,12 @@ button:disabled { opacity: .55; cursor: not-allowed; }
   display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 16px;
 }
 .repertorio-main { max-width: 1240px; margin: 0 auto; padding: 24px 26px 70px; }
-.repertorio-inner .brand, .repertorio-inner .brand-text { min-width: 0; }
+.repertorio-inner .brand, .repertorio-inner .brand-text { min-width: 0; grid-area: auto; }
 .repertorio-inner .brand-logo, .repertorio-inner > .ghost-btn { flex-shrink: 0; }
 
 .repertorio-tabs { display: flex; gap: 4px; background: var(--source-tone-34); border: 1px solid var(--source-tone-28); padding: 5px; border-radius: 12px; margin-bottom: 20px; width: fit-content; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
 .repertorio-tabs::-webkit-scrollbar { display: none; }
-.rep-tab { border: 0; background: transparent; color: var(--source-tone-35); padding: 9px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; transition: 0.18s ease; white-space: nowrap; }
+.rep-tab { border: 0; background: transparent; color: var(--ink-2); padding: 9px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; transition: 0.18s ease; white-space: nowrap; }
 .rep-tab .icon { width: 15px; height: 15px; opacity: 0.85; }
 .rep-tab:hover { background: var(--source-tone-36); color: var(--source-tone-32); }
 .rep-tab.active { background: var(--source-tone-30); color: var(--navy); box-shadow: var(--shadow-xs); }
@@ -2657,7 +2657,8 @@ button:disabled { opacity: .55; cursor: not-allowed; }
   .repertorio-toolbar > .primary-btn { justify-self: end; }
   .repertorio-inner .brand-text h1 { font-size: 17px; }
   .repertorio-inner .brand-text p { font-size: 11px; white-space: normal; }
-  .repertorio-inner > .ghost-btn { padding: 8px; font-size: 12px; }
+  .repertorio-inner > .ghost-btn { display: inline-flex; padding: 8px; font-size: 12px; }
+  .header-actions .rep-open { display: inline-flex; }
   .repertorio-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
   .rep-tab { min-width: 0; justify-content: center; padding: 9px 6px; gap: 4px; font-size: 12px; }
   .rep-count { padding-inline: 5px; }
