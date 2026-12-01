@@ -4,8 +4,8 @@ describe('Imported calendar behavior', () => {
   it('preserves all nine November 2026 weekend dates', () => {
     expect(weekendDays(2026,10).map(dateKey)).toEqual(['2026-11-01','2026-11-07','2026-11-08','2026-11-14','2026-11-15','2026-11-21','2026-11-22','2026-11-28','2026-11-29']);
   });
-  it('preserves the five included services and November 22 song assignments', () => {
-    expect(Object.keys(exampleServices)).toHaveLength(5);
+  it('preserves all eight bundled services and November 22 song assignments', () => {
+    expect(Object.keys(exampleServices)).toEqual(['2026-11-08', '2026-11-14', '2026-11-22', '2026-11-28', '2026-12-06', '2026-12-13', '2026-12-20', '2026-12-27']);
     expect(serviceSongs(exampleServices['2026-11-22'])).toHaveLength(7);
     expect(serviceSongs(exampleServices['2026-11-22'])[0]).toEqual({name:'Júbilo',source:'MSM',lead:'Rubén',note:''});
   });

@@ -4,7 +4,6 @@ import { z } from 'zod';
 import type { Database } from '@/integrations/supabase/types';
 import { requireSupabaseAuth } from '@/integrations/supabase/auth-middleware';
 import { requireAdminRole, saveServiceSchema, serviceDateSchema, serviceSchema } from './service-validation';
-import { exampleServices, parseDate } from './cfa-data';
 
 export const listServices = createServerFn({ method: 'GET' })
   .inputValidator((input: unknown) => z.object({ year: z.number().int() }).parse(input))
@@ -21,13 +20,6 @@ export const listServices = createServerFn({ method: 'GET' })
       .gte('service_date', `${data.year}-01-01`).lte('service_date', `${data.year}-12-31`).order('service_date').limit(366);
     if (error) { console.error(error); throw new Error('No se pudo cargar el calendario. Intenta nuevamente.'); }
     const servicesList = (rows ?? []).map(row => ({ date: row.service_date, content: serviceSchema.parse(row.content), updatedAt: row.updated_at, isExample: false }));
-    for (const [dateStr, srv] of Object.entries(exampleServices)) {
-      if (parseDate(dateStr).getFullYear() === data.year) {
-        if (!servicesList.some(s => s.date === dateStr)) {
-          servicesList.push({ date: dateStr, content: srv, updatedAt: new Date().toISOString(), isExample: true });
-        }
-      }
-    }
     return servicesList.sort((a, b) => a.date.localeCompare(b.date));
   });
 
