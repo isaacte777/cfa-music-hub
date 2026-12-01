@@ -92,12 +92,12 @@ function Repertorio() {
         ) : (
           <>
             <div className="repertorio-tabs" role="tablist" aria-label="Secciones del repertorio">
-              <button className={`rep-tab ${tab === 'songs' ? 'active' : ''}`} role="tab" aria-selected={tab === 'songs'} onClick={() => setTab('songs')}>
+              <Button variant="source" size="source" className={`rep-tab ${tab === 'songs' ? 'active' : ''}`} role="tab" aria-selected={tab === 'songs'} onClick={() => setTab('songs')}>
                 <Music2 className="icon" />Canciones <span className="rep-count">{songs.length}</span>
-              </button>
-              <button className={`rep-tab ${tab === 'people' ? 'active' : ''}`} role="tab" aria-selected={tab === 'people'} onClick={() => setTab('people')}>
+              </Button>
+              <Button variant="source" size="source" className={`rep-tab ${tab === 'people' ? 'active' : ''}`} role="tab" aria-selected={tab === 'people'} onClick={() => setTab('people')}>
                 <Library className="icon" />Convocados <span className="rep-count">{people.length + roles.length}</span>
-              </button>
+              </Button>
             </div>
 
             {tab === 'songs' ? (
@@ -157,14 +157,14 @@ function SongsTab({
         <div className="repertorio-search">
           <Search className="icon" />
           <input value={query} onChange={e => onQuery(e.target.value)} placeholder="Buscar canción, artista o voz…" aria-label="Buscar canción" />
-          {query && <button className="clear-btn" aria-label="Limpiar búsqueda" onClick={() => onQuery('')}><X className="icon" /></button>}
+          {query && <Button variant="source" size="source" className="clear-btn" aria-label="Limpiar búsqueda" onClick={() => onQuery('')}><X className="icon" /></Button>}
         </div>
-        {isAdmin && <button className="primary-btn" onClick={onAdd}><Plus className="icon" />Agregar canción</button>}
+        {isAdmin && <Button variant="source" size="source" className="primary-btn" onClick={onAdd}><Plus className="icon" />Agregar canción</Button>}
       </div>
       {!isAdmin && <p className="repertorio-note">Inicia sesión como administrador para agregar o editar canciones.</p>}
 
       {editing && (
-        <SongForm song={editing.mode === 'edit' ? editing.song : null} onCancel={onCancelEdit} onSave={onSave} />
+        <SongForm key={editing.mode === 'edit' ? editing.song.id : 'new'} song={editing.mode === 'edit' ? editing.song : null} onCancel={onCancelEdit} onSave={onSave} />
       )}
 
       {songs.length === 0 ? (
@@ -182,8 +182,8 @@ function SongsTab({
                   {(song.lyrics.trim() || songLink(song)) && <SongLyricsButton song={song} />}
                   {isAdmin && (
                     <>
-                      <button className="icon-btn" aria-label={`Editar ${song.name}`} title="Editar" onClick={() => onEditSong(song)}><Pencil className="icon" /></button>
-                      <button className="icon-btn danger" aria-label={`Eliminar ${song.name}`} title="Eliminar" onClick={() => { if (window.confirm(`¿Eliminar “${song.name}” del repertorio?`)) onDelete(song.id); }}><Trash2 className="icon" /></button>
+                      <Button variant="source" size="source" className="icon-btn" aria-label={`Editar ${song.name}`} title="Editar" onClick={() => onEditSong(song)}><Pencil className="icon" /></Button>
+                      <Button variant="source" size="source" className="icon-btn danger" aria-label={`Eliminar ${song.name}`} title="Eliminar" onClick={() => { if (window.confirm(`¿Eliminar “${song.name}” del repertorio?`)) onDelete(song.id); }}><Trash2 className="icon" /></Button>
                     </>
                   )}
                 </div>
@@ -219,7 +219,7 @@ function SongForm({ song, onCancel, onSave }: { song: LibrarySong | null; onCanc
   }
 
   return (
-    <form key={song?.id ?? 'new'} className="song-form" onSubmit={submit}>
+    <form className="song-form" onSubmit={submit}>
       <h3>{song ? 'Editar canción' : 'Nueva canción'}</h3>
       <div className="song-form-grid">
         <label>Nombre<textarea value={name} rows={1} required onChange={e => setName(e.target.value)} placeholder="Nombre de la canción" /></label>
@@ -230,8 +230,8 @@ function SongForm({ song, onCancel, onSave }: { song: LibrarySong | null; onCanc
         <label className="song-form-wide">Letra y acordes<textarea value={lyrics} rows={8} maxLength={20000} onChange={e => setLyrics(e.target.value)} placeholder="Pega aquí la letra con sus acordes" /></label>
       </div>
       <div className="song-form-actions">
-        <button type="button" className="today-btn" onClick={onCancel}>Cancelar</button>
-        <button type="submit" className="primary-btn">{song ? 'Guardar cambios' : 'Agregar al repertorio'}</button>
+        <Button variant="source" size="source" type="button" className="today-btn" onClick={onCancel}>Cancelar</Button>
+        <Button variant="source" size="source" type="submit" className="primary-btn">{song ? 'Guardar cambios' : 'Agregar al repertorio'}</Button>
       </div>
     </form>
   );
@@ -253,13 +253,13 @@ function ConvocadosTab({ people, roles, isAdmin }: { people: LibraryEntry[]; rol
         {isAdmin && (
           <div className="convocados-add">
             <input value={person} onChange={e => setPerson(e.target.value)} onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); addP(); } }} placeholder="Nombre de persona" aria-label="Nueva persona" />
-            <button className="primary-btn" type="button" onClick={addP}><Plus className="icon" />Agregar</button>
+            <Button variant="source" size="source" className="primary-btn" type="button" onClick={addP}><Plus className="icon" />Agregar</Button>
           </div>
         )}
         {people.length === 0 ? <p className="hint">Sin nombres todavía.</p> : (
           <div className="convocados-chips">
             {people.map(entry => (
-              <span className="conv-chip" key={entry.id}>{entry.name}{isAdmin && <button type="button" aria-label={`Quitar ${entry.name}`} onClick={() => removePerson(entry.id)}><X className="icon" /></button>}</span>
+              <span className="conv-chip" key={entry.id}>{entry.name}{isAdmin && <Button variant="source" size="source" type="button" aria-label={`Quitar ${entry.name}`} onClick={() => removePerson(entry.id)}><X className="icon" /></Button>}</span>
             ))}
           </div>
         )}
@@ -271,13 +271,13 @@ function ConvocadosTab({ people, roles, isAdmin }: { people: LibraryEntry[]; rol
         {isAdmin && (
           <div className="convocados-add">
             <input value={role} onChange={e => setRole(e.target.value)} onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); addR(); } }} placeholder="Nombre del rol" aria-label="Nuevo rol" />
-            <button className="primary-btn" type="button" onClick={addR}><Plus className="icon" />Agregar</button>
+            <Button variant="source" size="source" className="primary-btn" type="button" onClick={addR}><Plus className="icon" />Agregar</Button>
           </div>
         )}
         {roles.length === 0 ? <p className="hint">Sin roles todavía.</p> : (
           <div className="convocados-chips">
             {roles.map(entry => (
-              <span className="conv-chip" key={entry.id}>{entry.name}{isAdmin && <button type="button" aria-label={`Quitar ${entry.name}`} onClick={() => removeRole(entry.id)}><X className="icon" /></button>}</span>
+              <span className="conv-chip" key={entry.id}>{entry.name}{isAdmin && <Button variant="source" size="source" type="button" aria-label={`Quitar ${entry.name}`} onClick={() => removeRole(entry.id)}><X className="icon" /></Button>}</span>
             ))}
           </div>
         )}
