@@ -13,4 +13,4 @@
 # Cabecera y marca
 - [x] Hacer la cabecera cómoda y elegante en escritorio, tablets y teléfonos.
 - [x] Cambiar los textos visibles de la marca a CFA ARTES.
-- [ ] Verificar diseño y pruebas, y publicar el cambio en CFA_MUSICAS.
+- [x] Verificar diseño y pruebas, y publicar el cambio en CFA_MUSICAS.
